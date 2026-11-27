@@ -85,7 +85,7 @@ impl TestApp {
         let row = sqlx::query!("SELECT username, password FROM users LIMIT 1")
             .fetch_one(&self.db_pool)
             .await
-            .expect("Failed to create test users.");
+            .expect("Failed to retrieve test users.");
         (row.username, row.password)
     }
 }
@@ -175,5 +175,5 @@ async fn add_test_user(pool: &PgPool) {
     )
     .execute(pool)
     .await
-    .expect("Failed to create testt users.");
+    .expect("Failed to create test users.");
 }
