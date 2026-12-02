@@ -1,5 +1,6 @@
 {
-    "rust-analyzer.cargo.extraEnv": {
-        "SQLX_OFFLINE": "true"
-    }
+    // "rust-analyzer.cargo.extraEnv": {
+    //     "SQLX_OFFLINE": "true"
+    // },
+    "rust-analyzer.server.extraEnv": null
 }
