@@ -11,6 +11,8 @@ use crate::domain::{SubscriberEmail, error_chain_fmt};
 use crate::email_client::EmailClient;
 use crate::telemetry::spawn_blocking_with_tracing;
 
+const INVALID_CREDENTIALS: &str = "Invalid credentials.";
+
 struct ConfirmedSubscriber {
     email: SubscriberEmail,
 }
@@ -117,7 +119,7 @@ async fn validate_credentials(
     .context("Failed to spawn blocking task.")
     .map_err(PublishError::UnexpectedError)??;
 
-    user_id.ok_or_else(|| PublishError::AuthError(anyhow::anyhow!("Unknown username.")))
+    user_id.ok_or_else(|| PublishError::AuthError(anyhow::anyhow!(INVALID_CREDENTIALS)))
 }
 
 #[tracing::instrument(
@@ -137,7 +139,7 @@ fn verify_password_hash(
             password_candidate.expose_secret().as_bytes(),
             &expected_password_hash,
         )
-        .context("Invalid password.")
+        .context(INVALID_CREDENTIALS)
         .map_err(PublishError::AuthError)
 }
 
