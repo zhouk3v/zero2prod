@@ -5,7 +5,7 @@ mod subscriptions;
 mod subscriptions_confirm;
 
 pub use health_check::*;
-pub use home::*;
+pub use home::handler::*;
 pub use newsletter::*;
 pub use subscriptions::*;
 pub use subscriptions_confirm::*;
