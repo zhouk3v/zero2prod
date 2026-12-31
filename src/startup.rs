@@ -10,6 +10,7 @@ use crate::email_client::EmailClient;
 use crate::routes::confirm;
 use crate::routes::health_check;
 use crate::routes::home;
+use crate::routes::login;
 use crate::routes::login_form;
 use crate::routes::publish_newsletter;
 use crate::routes::subscribe;
@@ -85,6 +86,7 @@ pub fn run(
             .wrap(TracingLogger::default())
             .route("/health_check", web::get().to(health_check))
             .route("/login", web::get().to(login_form))
+            .route("/login", web::post().to(login))
             .route("/subscriptions", web::post().to(subscribe))
             .route("/subscriptions/confirm", web::get().to(confirm))
             .route("/newsletters", web::post().to(publish_newsletter))
