@@ -1,1 +1,3 @@
-pub mod handler;
+mod get;
+
+pub use get::home;
