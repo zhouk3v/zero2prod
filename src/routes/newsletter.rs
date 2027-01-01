@@ -96,6 +96,7 @@ async fn validate_credentials(
     pool: &PgPool,
 ) -> Result<uuid::Uuid, PublishError> {
     let mut user_id = None;
+    // Random default hash if user is not found
     let mut expected_password_hash = SecretString::new(
         "$argon2id$v=19$m=15000,t=2,p=1$\
         gZiV/M1gPc22ElAH/Jh1Hw$\
